@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard de Cobranzas | Laboratorio PharmaSur</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#eff6ff',
+                100: '#dbeafe',
+                500: '#2563eb',
+                600: '#1d4ed8',
+                700: '#1e40af',
+              },
+              slatepro: '#0f172a',
+              danger: '#dc2626',
+              warning: '#f59e0b',
+              success: '#059669'
+            },
+            boxShadow: {
+              soft: '0 10px 30px rgba(15, 23, 42, 0.08)'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body { background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%); }
+      .glass { backdrop-filter: blur(8px); }
+    </style>
+  </head>
+  <body class="min-h-screen text-slate-800">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full bg-brand-50 text-brand-700 px-3 py-1 text-sm font-medium mb-3 border border-brand-100">
+            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+            Prototipo comercial, Gestión de Cobranzas
+          </div>
+          <h1 class="text-3xl lg:text-4xl font-bold text-slatepro">Dashboard de Cobranzas</h1>
+          <p class="text-slate-600 mt-2">Laboratorio PharmaSur Chile, visión consolidada de cartera, morosidad y desempeño operacional.</p>
+        </div>
+        <div class="bg-white/80 glass border border-white rounded-2xl shadow-soft p-5 min-w-[290px]">
+          <p class="text-sm text-slate-500">Cierre operacional</p>
+          <p class="text-2xl font-bold text-slatepro">Abril 2026</p>
+          <div class="mt-3 flex items-center justify-between text-sm">
+            <span class="text-slate-500">Meta recuperación</span>
+            <span class="font-semibold text-success">82.4%</span>
+          </div>
+          <div class="mt-2 w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+            <div class="bg-gradient-to-r from-brand-500 to-success h-2.5 rounded-full" style="width: 82.4%"></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+        <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100">
+          <p class="text-sm text-slate-500">Deuda total por cobrar</p>
+          <h2 class="text-3xl font-bold mt-2 text-slatepro">$1.284 MM</h2>
+          <p class="mt-3 text-sm text-amber-600">+8.2% vs mes anterior</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100">
+          <p class="text-sm text-slate-500">Deuda vencida &gt; 30 días</p>
+          <h2 class="text-3xl font-bold mt-2 text-warning">$412 MM</h2>
+          <p class="mt-3 text-sm text-slate-600">32.1% de la cartera total</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100">
+          <p class="text-sm text-slate-500">Deuda crítica &gt; 90 días</p>
+          <h2 class="text-3xl font-bold mt-2 text-danger">$126 MM</h2>
+          <p class="mt-3 text-sm text-danger">Requiere escalamiento comercial y legal</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100">
+          <p class="text-sm text-slate-500">Eficiencia de cobranza</p>
+          <h2 class="text-3xl font-bold mt-2 text-success">78.6%</h2>
+          <p class="mt-3 text-sm text-slate-600">$268 MM recuperados este mes</p>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl shadow-soft border border-slate-100 p-5 mb-8">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div>
+            <h3 class="text-lg font-semibold text-slatepro">Filtros rápidos</h3>
+            <p class="text-sm text-slate-500 mt-1">Prototipo visual para segmentar cartera e identificar focos de gestión.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button class="px-4 py-2 rounded-xl bg-brand-600 text-white font-medium shadow">Todas las instituciones</button>
+            <button class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-medium">Públicas</button>
+            <button class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-medium">Privadas</button>
+            <button class="px-4 py-2 rounded-xl bg-red-50 text-danger font-medium border border-red-100">Facturas vencidas</button>
+            <button class="px-4 py-2 rounded-xl bg-amber-50 text-amber-700 font-medium border border-amber-100">Próximas a vencer</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-8">
+        <div class="xl:col-span-2 bg-white rounded-2xl shadow-soft border border-slate-100 p-6">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h3 class="text-lg font-semibold text-slatepro">Antigüedad de deuda</h3>
+              <p class="text-sm text-slate-500">Distribución por tramos para priorización de cobranza.</p>
+            </div>
+          </div>
+          <canvas id="agingChart" height="120"></canvas>
+        </div>
+        <div class="bg-white rounded-2xl shadow-soft border border-slate-100 p-6">
+          <h3 class="text-lg font-semibold text-slatepro">Mix de cartera</h3>
+          <p class="text-sm text-slate-500 mb-5">Composición entre instituciones públicas y privadas.</p>
+          <canvas id="portfolioChart" height="220"></canvas>
+          <div class="grid grid-cols-2 gap-3 mt-5 text-sm">
+            <div class="rounded-xl bg-slate-50 p-3">
+              <p class="text-slate-500">Público</p>
+              <p class="font-semibold text-slatepro">61%</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-3">
+              <p class="text-slate-500">Privado</p>
+              <p class="font-semibold text-slatepro">39%</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 xl:grid-cols-5 gap-6 mb-8">
+        <div class="xl:col-span-3 bg-white rounded-2xl shadow-soft border border-slate-100 p-6 overflow-hidden">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h3 class="text-lg font-semibold text-slatepro">Clientes críticos</h3>
+              <p class="text-sm text-slate-500">Top de cuentas con mayor exposición y necesidad de seguimiento.</p>
+            </div>
+            <span class="text-xs font-medium px-3 py-1 rounded-full bg-red-50 text-danger border border-red-100">Riesgo alto</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-left text-slate-500 border-b border-slate-100">
+                  <th class="pb-3">Cliente</th>
+                  <th class="pb-3">Tipo</th>
+                  <th class="pb-3">Monto adeudado</th>
+                  <th class="pb-3">Mora máxima</th>
+                  <th class="pb-3">Estado</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr>
+                  <td class="py-4 font-semibold text-slatepro">MINSAL</td>
+                  <td class="py-4">Pública</td>
+                  <td class="py-4">$184 MM</td>
+                  <td class="py-4">94 días</td>
+                  <td class="py-4"><span class="px-3 py-1 rounded-full bg-red-50 text-danger border border-red-100">Escalar</span></td>
+                </tr>
+                <tr>
+                  <td class="py-4 font-semibold text-slatepro">Municipalidad de Conchalí</td>
+                  <td class="py-4">Pública</td>
+                  <td class="py-4">$96 MM</td>
+                  <td class="py-4">121 días</td>
+                  <td class="py-4"><span class="px-3 py-1 rounded-full bg-red-50 text-danger border border-red-100">Crítica</span></td>
+                </tr>
+                <tr>
+                  <td class="py-4 font-semibold text-slatepro">Salcobrand</td>
+                  <td class="py-4">Privada</td>
+                  <td class="py-4">$88 MM</td>
+                  <td class="py-4">47 días</td>
+                  <td class="py-4"><span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-100">Seguimiento</span></td>
+                </tr>
+                <tr>
+                  <td class="py-4 font-semibold text-slatepro">Hospital Clínico Metropolitano</td>
+                  <td class="py-4">Pública</td>
+                  <td class="py-4">$72 MM</td>
+                  <td class="py-4">63 días</td>
+                  <td class="py-4"><span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-100">Compromiso parcial</span></td>
+                </tr>
+                <tr>
+                  <td class="py-4 font-semibold text-slatepro">Farmacias Ahumada</td>
+                  <td class="py-4">Privada</td>
+                  <td class="py-4">$54 MM</td>
+                  <td class="py-4">38 días</td>
+                  <td class="py-4"><span class="px-3 py-1 rounded-full bg-emerald-50 text-success border border-emerald-100">En normalización</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="xl:col-span-2 bg-white rounded-2xl shadow-soft border border-slate-100 p-6">
+          <h3 class="text-lg font-semibold text-slatepro">Concentración de riesgo</h3>
+          <p class="text-sm text-slate-500 mb-5">Participación de clientes críticos sobre la deuda vencida.</p>
+          <canvas id="criticalChart" height="240"></canvas>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl shadow-soft border border-slate-100 p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-5">
+          <div>
+            <h3 class="text-lg font-semibold text-slatepro">KPI ejecutivos en terreno</h3>
+            <p class="text-sm text-slate-500">Comparación entre gestiones realizadas y monto recuperado por ejecutivo.</p>
+          </div>
+          <div class="text-sm text-slate-500">Últimos 30 días</div>
+        </div>
+        <canvas id="executivesChart" height="110"></canvas>
+      </section>
+    </div>
+
+    <script>
+      const commonGrid = {
+        color: 'rgba(148, 163, 184, 0.18)'
+      };
+
+      new Chart(document.getElementById('agingChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Al día', '1-30 días', '31-60 días', '61-90 días', '+90 días'],
+          datasets: [{
+            label: 'Monto MM CLP',
+            data: [540, 206, 178, 106, 126],
+            backgroundColor: ['#1d4ed8', '#3b82f6', '#f59e0b', '#f97316', '#dc2626'],
+            borderRadius: 10,
+            maxBarThickness: 48
+          }]
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false } },
+            y: { beginAtZero: true, grid: commonGrid }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('portfolioChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Instituciones públicas', 'Instituciones privadas'],
+          datasets: [{
+            data: [783, 501],
+            backgroundColor: ['#2563eb', '#94a3b8'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          cutout: '70%',
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+
+      new Chart(document.getElementById('criticalChart'), {
+        type: 'polarArea',
+        data: {
+          labels: ['MINSAL', 'Mun. Conchalí', 'Salcobrand', 'HCM', 'FASA'],
+          datasets: [{
+            data: [184, 96, 88, 72, 54],
+            backgroundColor: ['rgba(220,38,38,0.88)', 'rgba(249,115,22,0.82)', 'rgba(245,158,11,0.78)', 'rgba(59,130,246,0.78)', 'rgba(148,163,184,0.82)'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          plugins: { legend: { position: 'bottom' } },
+          scales: {
+            r: { grid: commonGrid }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('executivesChart'), {
+        type: 'bar',
+        data: {
+          labels: ['Camila Soto', 'Jorge Arriagada', 'Valentina Pérez', 'Matías Muñoz', 'Daniela Rojas'],
+          datasets: [
+            {
+              label: 'Gestiones realizadas',
+              data: [54, 61, 48, 39, 57],
+              backgroundColor: '#cbd5e1',
+              borderRadius: 8,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Monto recuperado (MM CLP)',
+              data: [62, 88, 51, 34, 79],
+              backgroundColor: '#2563eb',
+              borderRadius: 8,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { position: 'bottom' } },
+          scales: {
+            x: { grid: { display: false } },
+            y: {
+              beginAtZero: true,
+              position: 'left',
+              grid: commonGrid,
+              title: { display: true, text: 'Gestiones' }
+            },
+            y1: {
+              beginAtZero: true,
+              position: 'right',
+              grid: { display: false },
+              title: { display: true, text: 'MM CLP' }
+            }
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
