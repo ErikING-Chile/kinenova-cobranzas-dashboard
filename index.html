@@ -185,6 +185,7 @@
                       <th class="pb-3">Cliente</th>
                       <th class="pb-3">RUT</th>
                       <th class="pb-3">Factura</th>
+                      <th class="pb-3">Vencimiento</th>
                       <th class="pb-3">Monto</th>
                       <th class="pb-3">Mora</th>
                       <th class="pb-3">Estado</th>
@@ -255,16 +256,16 @@
 
     <script>
       const invoices = [
-        { client: 'MINSAL', rut: '61.601.000-K', invoice: 'FC-2026-1184', amount: 84200000, aging: '90+', institution: 'publica', status: 'Escalar', comuna: 'Santiago', note: 'Compromiso pendiente con Tesorería central.' },
-        { client: 'MINSAL', rut: '61.601.000-K', invoice: 'FC-2026-1098', amount: 99800000, aging: '90+', institution: 'publica', status: 'Crítica', comuna: 'Santiago', note: 'Sin confirmación de fecha de pago.' },
-        { client: 'Cenabast', rut: '61.515.000-4', invoice: 'FC-2026-1330', amount: 73400000, aging: '61-90', institution: 'publica', status: 'Seguimiento', comuna: 'Santiago', note: 'Orden en revisión presupuestaria.' },
-        { client: 'Corp. Municipal de Conchalí', rut: '69.070.200-2', invoice: 'FC-2026-1041', amount: 96200000, aging: '90+', institution: 'publica', status: 'Crítica', comuna: 'Conchalí', note: 'Visita en terreno agendada para jueves.' },
-        { client: 'Salcobrand', rut: '96.628.520-7', invoice: 'FC-2026-1402', amount: 88400000, aging: '31-60', institution: 'privada', status: 'Seguimiento', comuna: 'Huechuraba', note: 'Compromiso parcial por 35% del saldo.' },
-        { client: 'Farmacias Ahumada', rut: '96.505.630-1', invoice: 'FC-2026-1388', amount: 54200000, aging: '31-60', institution: 'privada', status: 'Normalización', comuna: 'Las Condes', note: 'Pago comprometido al cierre de mes.' },
-        { client: 'Hospital Clínico Metropolitano', rut: '61.608.502-0', invoice: 'FC-2026-1254', amount: 72100000, aging: '61-90', institution: 'publica', status: 'Seguimiento', comuna: 'Providencia', note: 'Pendiente recepción conforme.' },
-        { client: 'Municipalidad de Maipú', rut: '69.070.700-4', invoice: 'FC-2026-1271', amount: 45800000, aging: '1-30', institution: 'publica', status: 'Próximo a vencer', comuna: 'Maipú', note: 'Se enviará recordatorio automático.' },
-        { client: 'Clínica Dávila', rut: '96.530.850-5', invoice: 'FC-2026-1317', amount: 38900000, aging: '1-30', institution: 'privada', status: 'Próximo a vencer', comuna: 'Recoleta', note: 'Backoffice validando OC.' },
-        { client: 'Farmex Chile', rut: '76.211.884-9', invoice: 'FC-2026-1441', amount: 27900000, aging: '31-60', institution: 'privada', status: 'Seguimiento', comuna: 'Quilicura', note: 'Esperando confirmación de transferencia.' }
+        { client: 'MINSAL', rut: '61.601.000-K', invoice: 'FC-2026-1184', dueDate: '2026-01-08', amount: 84200000, aging: '90+', institution: 'publica', status: 'Escalar', comuna: 'Santiago', note: 'Compromiso pendiente con Tesorería central.' },
+        { client: 'MINSAL', rut: '61.601.000-K', invoice: 'FC-2026-1098', dueDate: '2025-12-19', amount: 99800000, aging: '90+', institution: 'publica', status: 'Crítica', comuna: 'Santiago', note: 'Sin confirmación de fecha de pago.' },
+        { client: 'Cenabast', rut: '61.515.000-4', invoice: 'FC-2026-1330', dueDate: '2026-02-11', amount: 73400000, aging: '61-90', institution: 'publica', status: 'Seguimiento', comuna: 'Santiago', note: 'Orden en revisión presupuestaria.' },
+        { client: 'Corp. Municipal de Conchalí', rut: '69.070.200-2', invoice: 'FC-2026-1041', dueDate: '2025-12-04', amount: 96200000, aging: '90+', institution: 'publica', status: 'Crítica', comuna: 'Conchalí', note: 'Visita en terreno agendada para jueves.' },
+        { client: 'Salcobrand', rut: '96.628.520-7', invoice: 'FC-2026-1402', dueDate: '2026-03-01', amount: 88400000, aging: '31-60', institution: 'privada', status: 'Seguimiento', comuna: 'Huechuraba', note: 'Compromiso parcial por 35% del saldo.' },
+        { client: 'Farmacias Ahumada', rut: '96.505.630-1', invoice: 'FC-2026-1388', dueDate: '2026-03-06', amount: 54200000, aging: '31-60', institution: 'privada', status: 'Normalización', comuna: 'Las Condes', note: 'Pago comprometido al cierre de mes.' },
+        { client: 'Hospital Clínico Metropolitano', rut: '61.608.502-0', invoice: 'FC-2026-1254', dueDate: '2026-02-02', amount: 72100000, aging: '61-90', institution: 'publica', status: 'Seguimiento', comuna: 'Providencia', note: 'Pendiente recepción conforme.' },
+        { client: 'Municipalidad de Maipú', rut: '69.070.700-4', invoice: 'FC-2026-1271', dueDate: '2026-04-28', amount: 45800000, aging: '1-30', institution: 'publica', status: 'Próximo a vencer', comuna: 'Maipú', note: 'Se enviará recordatorio automático.' },
+        { client: 'Clínica Dávila', rut: '96.530.850-5', invoice: 'FC-2026-1317', dueDate: '2026-04-26', amount: 38900000, aging: '1-30', institution: 'privada', status: 'Próximo a vencer', comuna: 'Recoleta', note: 'Backoffice validando OC.' },
+        { client: 'Farmex Chile', rut: '76.211.884-9', invoice: 'FC-2026-1441', dueDate: '2026-03-14', amount: 27900000, aging: '31-60', institution: 'privada', status: 'Seguimiento', comuna: 'Quilicura', note: 'Esperando confirmación de transferencia.' }
       ];
 
       const menuMeta = {
@@ -279,6 +280,11 @@
             ['Facturas abiertas', '88 activas'],
             ['Compromisos de pago', '27 vigentes'],
             ['Casos en escalamiento', '8 críticos']
+          ],
+          details: [
+            { title: 'Bandejas sugeridas', text: 'Cartera crítica, compromisos por vencer, casos sin contacto y deudores con bloqueo comercial.' },
+            { title: 'Acciones rápidas', text: 'Registrar llamada, programar visita, promesa de pago, escalamiento legal y envío de carta de cobranza.' },
+            { title: 'Indicadores', text: 'DSO, recuperación mensual, aging por cliente y tiempo promedio hasta primer contacto.' }
           ]
         },
         usuarios: {
@@ -288,6 +294,11 @@
             ['Administradores', '3 usuarios'],
             ['Ejecutivos terreno', '5 usuarios'],
             ['2FA', 'Habilitado']
+          ],
+          details: [
+            { title: 'Perfiles', text: 'Administrador, Analista Senior, Ejecutivo Terreno, Supervisor y Solo Lectura para gerencia.' },
+            { title: 'Seguridad', text: 'Acceso por rol, bitácora de sesiones, bloqueo por IP y expiración de contraseña.' },
+            { title: 'Gobernanza', text: 'Cada gestión queda asociada al usuario que la registró, con fecha y evidencia.' }
           ]
         },
         mantenedores: {
@@ -297,6 +308,11 @@
             ['Clientes activos', '142'],
             ['Laboratorios', '11'],
             ['Rutas configuradas', '9']
+          ],
+          details: [
+            { title: 'Catálogos', text: 'Tipos de institución, laboratorios, comunas, ejecutivos y estados de factura.' },
+            { title: 'Configuración comercial', text: 'Condiciones de pago, días de gracia, SLA y reglas de bloqueo por mora.' },
+            { title: 'Escalamiento', text: 'Define cuándo una cuenta pasa a supervisor o a revisión legal.' }
           ]
         },
         reportes: {
@@ -306,6 +322,11 @@
             ['PDF ejecutivo', '1 clic'],
             ['Excel cobranzas', 'Disponible'],
             ['Programación automática', 'Semanal']
+          ],
+          details: [
+            { title: 'Reportes clave', text: 'Aging consolidado, forecast de recuperación, cartera por comuna y top deudores.' },
+            { title: 'Automatización', text: 'Envío programado a finanzas, comercial y gerencia todos los lunes 08:00.' },
+            { title: 'Auditoría', text: 'Cada reporte indica fuente, fecha de corte y filtros aplicados.' }
           ]
         },
         configuracion: {
@@ -315,6 +336,11 @@
             ['SLA cobranza', '3 niveles'],
             ['Alertas email', 'Activas'],
             ['Meta mensual', '82.4%']
+          ],
+          details: [
+            { title: 'Motor de reglas', text: 'Permite definir avisos por monto, mora, cliente estratégico o incumplimiento de promesa.' },
+            { title: 'Branding', text: 'Logo, colores, pie de correo y firmas de ejecutivos configurables.' },
+            { title: 'Objetivos', text: 'Metas por ejecutivo, por zona y por segmento institucional.' }
           ]
         },
         rutas: {
@@ -324,6 +350,11 @@
             ['Visitas mañana', '7 programadas'],
             ['Comunas activas', '5'],
             ['Cobertura', 'Santiago, Conchalí, Maipú']
+          ],
+          details: [
+            { title: 'Planificación', text: 'La app agrupa cobranzas por comuna y sugiere orden de visita para maximizar recuperación.' },
+            { title: 'Check-in móvil', text: 'Cada ejecutivo puede registrar llegada, evidencia y resultado desde terreno.' },
+            { title: 'Seguimiento', text: 'Las rutas se cruzan con promesas de pago y cuentas críticas para priorización diaria.' }
           ]
         },
         gestiones: {
@@ -333,6 +364,11 @@
             ['Gestiones hoy', '34'],
             ['Último comentario', 'Promesa de pago viernes'],
             ['Tiempo promedio respuesta', '2.4 días']
+          ],
+          details: [
+            { title: 'Bitácora completa', text: 'Fecha, usuario, canal, resultado, adjuntos y próxima acción recomendada.' },
+            { title: 'Promesas de pago', text: 'Registro de fecha comprometida, monto esperado y alertas por incumplimiento.' },
+            { title: 'Contexto ejecutivo', text: 'Cada deudor tiene historial unificado para no depender de planillas personales.' }
           ]
         },
         alertas: {
@@ -342,6 +378,11 @@
             ['Alertas activas', '12 reglas'],
             ['Canales', 'Email + tarea'],
             ['Próximo envío', '08:00 AM']
+          ],
+          details: [
+            { title: 'Triggers', text: 'Factura a 5 días de vencer, mora >60 días, compromiso roto o cuenta sin contacto por 10 días.' },
+            { title: 'Canales', text: 'Correo, tarea interna, panel ejecutivo y aviso al supervisor.' },
+            { title: 'Plantillas', text: 'Mensajes diferenciados para clientes públicos, privados y cadenas farmacéuticas.' }
           ]
         }
       };
@@ -379,6 +420,7 @@
             <td class="py-4 font-semibold text-slate-900">${row.client}</td>
             <td class="py-4">${row.rut}</td>
             <td class="py-4">${row.invoice}</td>
+            <td class="py-4">${row.dueDate}</td>
             <td class="py-4">${CLP.format(row.amount)}</td>
             <td class="py-4">${row.aging}</td>
             <td class="py-4"><span class="px-3 py-1 rounded-full ${row.aging === '90+' ? 'bg-red-50 text-danger border border-red-100' : row.aging === '61-90' ? 'bg-amber-50 text-warning border border-amber-100' : 'bg-slate-100 text-slate-700'}">${row.status}</span></td>
@@ -424,7 +466,7 @@
             <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
               <div>
                 <p class="font-semibold text-slate-900">${row.invoice}</p>
-                <p class="text-sm text-slate-500">${row.rut} · ${row.comuna}</p>
+                <p class="text-sm text-slate-500">${row.rut} · ${row.comuna} · vence ${row.dueDate}</p>
               </div>
               <div class="text-right">
                 <p class="font-bold text-slate-900">${CLP.format(row.amount)}</p>
@@ -481,12 +523,20 @@
         viewSubtitle.textContent = meta.text;
         document.getElementById('secondaryTitle').textContent = meta.title;
         document.getElementById('secondaryText').textContent = meta.text;
-        document.getElementById('secondaryCards').innerHTML = meta.cards.map(([label, value]) => `
-          <div class="rounded-2xl border border-slate-100 bg-slate-50 p-5">
-            <p class="text-sm text-slate-500">${label}</p>
-            <p class="mt-2 text-2xl font-bold text-slate-900">${value}</p>
-          </div>
-        `).join('');
+        document.getElementById('secondaryCards').innerHTML = `
+          ${meta.cards.map(([label, value]) => `
+            <div class="rounded-2xl border border-slate-100 bg-slate-50 p-5">
+              <p class="text-sm text-slate-500">${label}</p>
+              <p class="mt-2 text-2xl font-bold text-slate-900">${value}</p>
+            </div>
+          `).join('')}
+          ${meta.details ? meta.details.map(item => `
+            <div class="rounded-2xl border border-slate-100 bg-white p-5 md:col-span-3">
+              <p class="text-base font-semibold text-slate-900">${item.title}</p>
+              <p class="mt-2 text-sm text-slate-600">${item.text}</p>
+            </div>
+          `).join('') : ''}
+        `;
       }
 
       document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => activateMenu(btn.dataset.view)));
