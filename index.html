@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dashboard de Cobranzas | Laboratorio PharmaSur</title>
+    <title>KineNova | Plataforma de Cobranzas</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
@@ -11,219 +11,513 @@
         theme: {
           extend: {
             colors: {
+              navy: '#0f172a',
+              panel: '#111827',
+              line: '#e2e8f0',
               brand: {
                 50: '#eff6ff',
                 100: '#dbeafe',
                 500: '#2563eb',
                 600: '#1d4ed8',
-                700: '#1e40af',
+                700: '#1e40af'
               },
-              slatepro: '#0f172a',
+              success: '#059669',
+              warning: '#d97706',
               danger: '#dc2626',
-              warning: '#f59e0b',
-              success: '#059669'
+              ink: '#334155'
             },
             boxShadow: {
-              soft: '0 10px 30px rgba(15, 23, 42, 0.08)'
+              soft: '0 20px 50px rgba(15, 23, 42, 0.10)',
+              card: '0 8px 24px rgba(15, 23, 42, 0.08)'
             }
           }
         }
       }
     </script>
     <style>
-      body { background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%); }
-      .glass { backdrop-filter: blur(8px); }
+      body {
+        background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 45%, #f8fafc 100%);
+      }
+      .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+      .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+      .progress-bar {
+        transition: width 500ms ease, opacity 400ms ease;
+      }
     </style>
   </head>
-  <body class="min-h-screen text-slate-800">
-    <div class="max-w-7xl mx-auto px-6 py-8">
-      <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 mb-8">
+  <body class="text-slate-800 min-h-screen">
+    <div id="topLoader" class="fixed top-0 left-0 h-1.5 bg-gradient-to-r from-brand-500 via-cyan-400 to-emerald-400 w-0 opacity-0 z-50 progress-bar"></div>
+
+    <div class="flex min-h-screen">
+      <aside class="w-72 bg-navy text-white p-6 flex flex-col gap-6 shadow-soft">
         <div>
-          <div class="inline-flex items-center gap-2 rounded-full bg-brand-50 text-brand-700 px-3 py-1 text-sm font-medium mb-3 border border-brand-100">
-            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-            Prototipo comercial, Gestión de Cobranzas
-          </div>
-          <h1 class="text-3xl lg:text-4xl font-bold text-slatepro">Dashboard de Cobranzas</h1>
-          <p class="text-slate-600 mt-2">Laboratorio PharmaSur Chile, visión consolidada de cartera, morosidad y desempeño operacional.</p>
-        </div>
-        <div class="bg-white/80 glass border border-white rounded-2xl shadow-soft p-5 min-w-[290px]">
-          <p class="text-sm text-slate-500">Cierre operacional</p>
-          <p class="text-2xl font-bold text-slatepro">Abril 2026</p>
-          <div class="mt-3 flex items-center justify-between text-sm">
-            <span class="text-slate-500">Meta recuperación</span>
-            <span class="font-semibold text-success">82.4%</span>
-          </div>
-          <div class="mt-2 w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
-            <div class="bg-gradient-to-r from-brand-500 to-success h-2.5 rounded-full" style="width: 82.4%"></div>
-          </div>
-        </div>
-      </header>
-
-      <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
-        <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100">
-          <p class="text-sm text-slate-500">Deuda total por cobrar</p>
-          <h2 class="text-3xl font-bold mt-2 text-slatepro">$1.284 MM</h2>
-          <p class="mt-3 text-sm text-amber-600">+8.2% vs mes anterior</p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100">
-          <p class="text-sm text-slate-500">Deuda vencida &gt; 30 días</p>
-          <h2 class="text-3xl font-bold mt-2 text-warning">$412 MM</h2>
-          <p class="mt-3 text-sm text-slate-600">32.1% de la cartera total</p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100">
-          <p class="text-sm text-slate-500">Deuda crítica &gt; 90 días</p>
-          <h2 class="text-3xl font-bold mt-2 text-danger">$126 MM</h2>
-          <p class="mt-3 text-sm text-danger">Requiere escalamiento comercial y legal</p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 shadow-soft border border-slate-100">
-          <p class="text-sm text-slate-500">Eficiencia de cobranza</p>
-          <h2 class="text-3xl font-bold mt-2 text-success">78.6%</h2>
-          <p class="mt-3 text-sm text-slate-600">$268 MM recuperados este mes</p>
-        </div>
-      </section>
-
-      <section class="bg-white rounded-2xl shadow-soft border border-slate-100 p-5 mb-8">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div>
-            <h3 class="text-lg font-semibold text-slatepro">Filtros rápidos</h3>
-            <p class="text-sm text-slate-500 mt-1">Prototipo visual para segmentar cartera e identificar focos de gestión.</p>
-          </div>
-          <div class="flex flex-wrap gap-3">
-            <button class="px-4 py-2 rounded-xl bg-brand-600 text-white font-medium shadow">Todas las instituciones</button>
-            <button class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-medium">Públicas</button>
-            <button class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-medium">Privadas</button>
-            <button class="px-4 py-2 rounded-xl bg-red-50 text-danger font-medium border border-red-100">Facturas vencidas</button>
-            <button class="px-4 py-2 rounded-xl bg-amber-50 text-amber-700 font-medium border border-amber-100">Próximas a vencer</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="grid grid-cols-1 xl:grid-cols-3 gap-6 mb-8">
-        <div class="xl:col-span-2 bg-white rounded-2xl shadow-soft border border-slate-100 p-6">
-          <div class="flex items-center justify-between mb-5">
+          <div class="inline-flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-brand-500 flex items-center justify-center text-xl font-bold">K</div>
             <div>
-              <h3 class="text-lg font-semibold text-slatepro">Antigüedad de deuda</h3>
-              <p class="text-sm text-slate-500">Distribución por tramos para priorización de cobranza.</p>
+              <p class="text-lg font-semibold">KineNova</p>
+              <p class="text-xs text-slate-300">Cobranzas farmacéuticas</p>
             </div>
-          </div>
-          <canvas id="agingChart" height="120"></canvas>
-        </div>
-        <div class="bg-white rounded-2xl shadow-soft border border-slate-100 p-6">
-          <h3 class="text-lg font-semibold text-slatepro">Mix de cartera</h3>
-          <p class="text-sm text-slate-500 mb-5">Composición entre instituciones públicas y privadas.</p>
-          <canvas id="portfolioChart" height="220"></canvas>
-          <div class="grid grid-cols-2 gap-3 mt-5 text-sm">
-            <div class="rounded-xl bg-slate-50 p-3">
-              <p class="text-slate-500">Público</p>
-              <p class="font-semibold text-slatepro">61%</p>
-            </div>
-            <div class="rounded-xl bg-slate-50 p-3">
-              <p class="text-slate-500">Privado</p>
-              <p class="font-semibold text-slatepro">39%</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="grid grid-cols-1 xl:grid-cols-5 gap-6 mb-8">
-        <div class="xl:col-span-3 bg-white rounded-2xl shadow-soft border border-slate-100 p-6 overflow-hidden">
-          <div class="flex items-center justify-between mb-5">
-            <div>
-              <h3 class="text-lg font-semibold text-slatepro">Clientes críticos</h3>
-              <p class="text-sm text-slate-500">Top de cuentas con mayor exposición y necesidad de seguimiento.</p>
-            </div>
-            <span class="text-xs font-medium px-3 py-1 rounded-full bg-red-50 text-danger border border-red-100">Riesgo alto</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead>
-                <tr class="text-left text-slate-500 border-b border-slate-100">
-                  <th class="pb-3">Cliente</th>
-                  <th class="pb-3">Tipo</th>
-                  <th class="pb-3">Monto adeudado</th>
-                  <th class="pb-3">Mora máxima</th>
-                  <th class="pb-3">Estado</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                <tr>
-                  <td class="py-4 font-semibold text-slatepro">MINSAL</td>
-                  <td class="py-4">Pública</td>
-                  <td class="py-4">$184 MM</td>
-                  <td class="py-4">94 días</td>
-                  <td class="py-4"><span class="px-3 py-1 rounded-full bg-red-50 text-danger border border-red-100">Escalar</span></td>
-                </tr>
-                <tr>
-                  <td class="py-4 font-semibold text-slatepro">Municipalidad de Conchalí</td>
-                  <td class="py-4">Pública</td>
-                  <td class="py-4">$96 MM</td>
-                  <td class="py-4">121 días</td>
-                  <td class="py-4"><span class="px-3 py-1 rounded-full bg-red-50 text-danger border border-red-100">Crítica</span></td>
-                </tr>
-                <tr>
-                  <td class="py-4 font-semibold text-slatepro">Salcobrand</td>
-                  <td class="py-4">Privada</td>
-                  <td class="py-4">$88 MM</td>
-                  <td class="py-4">47 días</td>
-                  <td class="py-4"><span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-100">Seguimiento</span></td>
-                </tr>
-                <tr>
-                  <td class="py-4 font-semibold text-slatepro">Hospital Clínico Metropolitano</td>
-                  <td class="py-4">Pública</td>
-                  <td class="py-4">$72 MM</td>
-                  <td class="py-4">63 días</td>
-                  <td class="py-4"><span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-100">Compromiso parcial</span></td>
-                </tr>
-                <tr>
-                  <td class="py-4 font-semibold text-slatepro">Farmacias Ahumada</td>
-                  <td class="py-4">Privada</td>
-                  <td class="py-4">$54 MM</td>
-                  <td class="py-4">38 días</td>
-                  <td class="py-4"><span class="px-3 py-1 rounded-full bg-emerald-50 text-success border border-emerald-100">En normalización</span></td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </div>
 
-        <div class="xl:col-span-2 bg-white rounded-2xl shadow-soft border border-slate-100 p-6">
-          <h3 class="text-lg font-semibold text-slatepro">Concentración de riesgo</h3>
-          <p class="text-sm text-slate-500 mb-5">Participación de clientes críticos sobre la deuda vencida.</p>
-          <canvas id="criticalChart" height="240"></canvas>
+        <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+          <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Resumen</p>
+          <p class="mt-2 text-2xl font-bold">$1.284 MM</p>
+          <p class="text-sm text-slate-300 mt-1">Cartera activa consolidada</p>
         </div>
-      </section>
 
-      <section class="bg-white rounded-2xl shadow-soft border border-slate-100 p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-5">
+        <nav class="space-y-2 text-sm">
+          <button data-view="dashboard" class="nav-btn w-full text-left px-4 py-3 rounded-xl bg-brand-600 font-medium">📊 Dashboard</button>
+          <button data-view="cobranzas" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">💼 Gestión de Cobranza</button>
+          <button data-view="usuarios" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">👥 Usuarios</button>
+          <button data-view="mantenedores" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">🧩 Mantenedores</button>
+          <button data-view="reportes" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">📄 Reportes</button>
+          <button data-view="configuracion" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">⚙️ Configuración</button>
+          <button data-view="rutas" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">📍 Rutas de Terreno</button>
+          <button data-view="gestiones" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">📝 Log de Gestiones</button>
+          <button data-view="alertas" class="nav-btn w-full text-left px-4 py-3 rounded-xl hover:bg-white/10">🔔 Alertas Automáticas</button>
+        </nav>
+
+        <div class="mt-auto bg-white/5 rounded-2xl p-4 border border-white/10 text-sm text-slate-300">
+          <p class="font-semibold text-white">Demo lista para reunión</p>
+          <p class="mt-2">Haz clic en cards y gráficos para navegar detalle de clientes, facturas y riesgo.</p>
+        </div>
+      </aside>
+
+      <main class="flex-1 p-6 lg:p-8 overflow-hidden">
+        <header class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-5 mb-6">
           <div>
-            <h3 class="text-lg font-semibold text-slatepro">KPI ejecutivos en terreno</h3>
-            <p class="text-sm text-slate-500">Comparación entre gestiones realizadas y monto recuperado por ejecutivo.</p>
+            <p class="text-sm text-brand-700 font-semibold">MVP interactivo de producto</p>
+            <h1 id="viewTitle" class="text-3xl font-bold text-slate-900 mt-1">Dashboard ejecutivo de cobranzas</h1>
+            <p id="viewSubtitle" class="text-slate-500 mt-2">Navegación operacional, foco en cartera crítica y seguimiento de ejecutivos en terreno.</p>
           </div>
-          <div class="text-sm text-slate-500">Últimos 30 días</div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="bg-white rounded-2xl px-4 py-3 shadow-card border border-slate-100">
+              <p class="text-xs text-slate-500">Instituciones críticas</p>
+              <p class="text-lg font-bold">18</p>
+            </div>
+            <div class="bg-white rounded-2xl px-4 py-3 shadow-card border border-slate-100">
+              <p class="text-xs text-slate-500">Compromisos vigentes</p>
+              <p class="text-lg font-bold">27</p>
+            </div>
+            <div class="bg-white rounded-2xl px-4 py-3 shadow-card border border-slate-100">
+              <p class="text-xs text-slate-500">Ejecutivos</p>
+              <p class="text-lg font-bold">5</p>
+            </div>
+            <div class="bg-white rounded-2xl px-4 py-3 shadow-card border border-slate-100">
+              <p class="text-xs text-slate-500">Última sincronización</p>
+              <p class="text-lg font-bold">Hoy 22:45</p>
+            </div>
+          </div>
+        </header>
+
+        <section id="dashboardView" class="view space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-5">
+            <button class="summary-card text-left bg-white rounded-2xl p-5 shadow-card border border-slate-100" data-filter="all">
+              <p class="text-sm text-slate-500">Deuda total por cobrar</p>
+              <h2 class="mt-2 text-3xl font-bold text-slate-900">$1.284 MM</h2>
+              <p class="mt-3 text-sm text-slate-500">88 facturas abiertas</p>
+            </button>
+            <button class="summary-card text-left bg-white rounded-2xl p-5 shadow-card border border-slate-100" data-filter="31-60">
+              <p class="text-sm text-slate-500">Vencida &gt; 30 días</p>
+              <h2 class="mt-2 text-3xl font-bold text-warning">$412 MM</h2>
+              <p class="mt-3 text-sm text-warning">Filtra deuda en seguimiento</p>
+            </button>
+            <button class="summary-card text-left bg-white rounded-2xl p-5 shadow-card border border-slate-100" data-filter="61-90">
+              <p class="text-sm text-slate-500">Vencida &gt; 60 días</p>
+              <h2 class="mt-2 text-3xl font-bold text-orange-600">$233 MM</h2>
+              <p class="mt-3 text-sm text-orange-600">Casos con alta probabilidad de escalamiento</p>
+            </button>
+            <button class="summary-card text-left bg-white rounded-2xl p-5 shadow-card border border-slate-100" data-filter="90+">
+              <p class="text-sm text-slate-500">Vencida &gt; 90 días</p>
+              <h2 class="mt-2 text-3xl font-bold text-danger">$126 MM</h2>
+              <p class="mt-3 text-sm text-danger">Haz clic para ver cartera crítica</p>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+            <div class="xl:col-span-2 bg-white rounded-3xl p-6 shadow-card border border-slate-100">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-lg font-semibold text-slate-900">Antigüedad de deuda</h3>
+                  <p class="text-sm text-slate-500">Haz clic en una barra para abrir el detalle del cliente o tramo.</p>
+                </div>
+                <span class="text-xs px-3 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-100">Interactivo</span>
+              </div>
+              <canvas id="agingChart" height="125"></canvas>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-100">
+              <h3 class="text-lg font-semibold text-slate-900">Mix institucional</h3>
+              <p class="text-sm text-slate-500 mb-4">Composición entre sector público y privado.</p>
+              <canvas id="portfolioChart" height="220"></canvas>
+              <div class="grid grid-cols-2 gap-3 mt-5">
+                <div class="rounded-2xl bg-slate-50 p-4">
+                  <p class="text-xs text-slate-500">Públicas</p>
+                  <p class="text-lg font-bold">61%</p>
+                </div>
+                <div class="rounded-2xl bg-slate-50 p-4">
+                  <p class="text-xs text-slate-500">Privadas</p>
+                  <p class="text-lg font-bold">39%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-5 gap-6">
+            <div class="xl:col-span-3 bg-white rounded-3xl p-6 shadow-card border border-slate-100">
+              <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+                <div>
+                  <h3 class="text-lg font-semibold text-slate-900">Lista maestra de facturas y deudores</h3>
+                  <p class="text-sm text-slate-500">La tabla responde a los clics de cards y gráficos.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 text-sm">
+                  <button class="filter-chip px-3 py-2 rounded-xl bg-brand-600 text-white" data-filter="all">Todas</button>
+                  <button class="filter-chip px-3 py-2 rounded-xl bg-slate-100" data-filter="publica">Públicas</button>
+                  <button class="filter-chip px-3 py-2 rounded-xl bg-slate-100" data-filter="privada">Privadas</button>
+                  <button class="filter-chip px-3 py-2 rounded-xl bg-red-50 text-danger border border-red-100" data-filter="90+">+90 días</button>
+                </div>
+              </div>
+              <div class="overflow-auto scrollbar-thin max-h-[420px]">
+                <table class="w-full text-sm">
+                  <thead class="sticky top-0 bg-white">
+                    <tr class="text-left text-slate-500 border-b border-slate-100">
+                      <th class="pb-3">Cliente</th>
+                      <th class="pb-3">RUT</th>
+                      <th class="pb-3">Factura</th>
+                      <th class="pb-3">Monto</th>
+                      <th class="pb-3">Mora</th>
+                      <th class="pb-3">Estado</th>
+                    </tr>
+                  </thead>
+                  <tbody id="invoiceTable" class="divide-y divide-slate-100"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="xl:col-span-2 space-y-6">
+              <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-100">
+                <h3 class="text-lg font-semibold text-slate-900">Clientes críticos</h3>
+                <p class="text-sm text-slate-500 mb-4">Clic en el gráfico para abrir facturas del cliente.</p>
+                <canvas id="criticalChart" height="240"></canvas>
+              </div>
+              <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-100">
+                <h3 class="text-lg font-semibold text-slate-900">KPI ejecutivos en terreno</h3>
+                <p class="text-sm text-slate-500 mb-4">Comparación de gestiones y recuperación mensual.</p>
+                <canvas id="executivesChart" height="180"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div id="detailPanel" class="bg-slate-900 text-white rounded-3xl p-6 shadow-soft">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+              <div>
+                <p class="text-sm text-slate-300">Detalle interactivo</p>
+                <h3 id="detailTitle" class="text-2xl font-bold">Selecciona un cliente o tramo</h3>
+              </div>
+              <div class="flex gap-3 text-sm">
+                <div class="bg-white/10 rounded-2xl px-4 py-2">
+                  <span class="text-slate-300">Facturas</span>
+                  <strong id="detailCount" class="ml-2">0</strong>
+                </div>
+                <div class="bg-white/10 rounded-2xl px-4 py-2">
+                  <span class="text-slate-300">Monto</span>
+                  <strong id="detailAmount" class="ml-2">$0</strong>
+                </div>
+              </div>
+            </div>
+            <div id="detailContent" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm"></div>
+          </div>
+        </section>
+
+        <section id="secondaryView" class="view hidden">
+          <div class="bg-white rounded-3xl p-8 shadow-card border border-slate-100">
+            <h2 id="secondaryTitle" class="text-2xl font-bold text-slate-900"></h2>
+            <p id="secondaryText" class="text-slate-500 mt-2"></p>
+            <div id="secondaryCards" class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="modal" class="fixed inset-0 bg-slate-950/50 hidden items-center justify-center p-4 z-40">
+      <div class="bg-white rounded-3xl shadow-soft max-w-3xl w-full p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <p class="text-sm text-slate-500">Detalle cliente</p>
+            <h3 id="modalTitle" class="text-2xl font-bold text-slate-900"></h3>
+          </div>
+          <button id="closeModal" class="w-10 h-10 rounded-full bg-slate-100">✕</button>
         </div>
-        <canvas id="executivesChart" height="110"></canvas>
-      </section>
+        <div id="modalBody" class="space-y-3"></div>
+      </div>
     </div>
 
     <script>
-      const commonGrid = {
-        color: 'rgba(148, 163, 184, 0.18)'
+      const invoices = [
+        { client: 'MINSAL', rut: '61.601.000-K', invoice: 'FC-2026-1184', amount: 84200000, aging: '90+', institution: 'publica', status: 'Escalar', comuna: 'Santiago', note: 'Compromiso pendiente con Tesorería central.' },
+        { client: 'MINSAL', rut: '61.601.000-K', invoice: 'FC-2026-1098', amount: 99800000, aging: '90+', institution: 'publica', status: 'Crítica', comuna: 'Santiago', note: 'Sin confirmación de fecha de pago.' },
+        { client: 'Cenabast', rut: '61.515.000-4', invoice: 'FC-2026-1330', amount: 73400000, aging: '61-90', institution: 'publica', status: 'Seguimiento', comuna: 'Santiago', note: 'Orden en revisión presupuestaria.' },
+        { client: 'Corp. Municipal de Conchalí', rut: '69.070.200-2', invoice: 'FC-2026-1041', amount: 96200000, aging: '90+', institution: 'publica', status: 'Crítica', comuna: 'Conchalí', note: 'Visita en terreno agendada para jueves.' },
+        { client: 'Salcobrand', rut: '96.628.520-7', invoice: 'FC-2026-1402', amount: 88400000, aging: '31-60', institution: 'privada', status: 'Seguimiento', comuna: 'Huechuraba', note: 'Compromiso parcial por 35% del saldo.' },
+        { client: 'Farmacias Ahumada', rut: '96.505.630-1', invoice: 'FC-2026-1388', amount: 54200000, aging: '31-60', institution: 'privada', status: 'Normalización', comuna: 'Las Condes', note: 'Pago comprometido al cierre de mes.' },
+        { client: 'Hospital Clínico Metropolitano', rut: '61.608.502-0', invoice: 'FC-2026-1254', amount: 72100000, aging: '61-90', institution: 'publica', status: 'Seguimiento', comuna: 'Providencia', note: 'Pendiente recepción conforme.' },
+        { client: 'Municipalidad de Maipú', rut: '69.070.700-4', invoice: 'FC-2026-1271', amount: 45800000, aging: '1-30', institution: 'publica', status: 'Próximo a vencer', comuna: 'Maipú', note: 'Se enviará recordatorio automático.' },
+        { client: 'Clínica Dávila', rut: '96.530.850-5', invoice: 'FC-2026-1317', amount: 38900000, aging: '1-30', institution: 'privada', status: 'Próximo a vencer', comuna: 'Recoleta', note: 'Backoffice validando OC.' },
+        { client: 'Farmex Chile', rut: '76.211.884-9', invoice: 'FC-2026-1441', amount: 27900000, aging: '31-60', institution: 'privada', status: 'Seguimiento', comuna: 'Quilicura', note: 'Esperando confirmación de transferencia.' }
+      ];
+
+      const menuMeta = {
+        dashboard: {
+          title: 'Dashboard ejecutivo de cobranzas',
+          subtitle: 'Navegación operacional, foco en cartera crítica y seguimiento de ejecutivos en terreno.'
+        },
+        cobranzas: {
+          title: 'Gestión de Cobranza',
+          text: 'Vista operativa para asignar ejecutivos, priorizar facturas, registrar compromisos y controlar deudores con mayor exposición.',
+          cards: [
+            ['Facturas abiertas', '88 activas'],
+            ['Compromisos de pago', '27 vigentes'],
+            ['Casos en escalamiento', '8 críticos']
+          ]
+        },
+        usuarios: {
+          title: 'Usuarios y accesos',
+          text: 'Controla perfiles de administradores, analistas de cobranza y ejecutivos en terreno, con permisos diferenciados por módulo.',
+          cards: [
+            ['Administradores', '3 usuarios'],
+            ['Ejecutivos terreno', '5 usuarios'],
+            ['2FA', 'Habilitado']
+          ]
+        },
+        mantenedores: {
+          title: 'Mantenedores',
+          text: 'Parametrización de clientes, laboratorios, comunas, rutas, condiciones comerciales y reglas de cobranza automatizada.',
+          cards: [
+            ['Clientes activos', '142'],
+            ['Laboratorios', '11'],
+            ['Rutas configuradas', '9']
+          ]
+        },
+        reportes: {
+          title: 'Reportes y exportación',
+          text: 'Exporta dashboard ejecutivo, envejecimiento de cartera y bitácora de gestiones a PDF o Excel para reuniones gerenciales.',
+          cards: [
+            ['PDF ejecutivo', '1 clic'],
+            ['Excel cobranzas', 'Disponible'],
+            ['Programación automática', 'Semanal']
+          ]
+        },
+        configuracion: {
+          title: 'Configuración',
+          text: 'Parámetros globales de SLA, tipos de alertas, metas de recuperación y branding institucional del laboratorio.',
+          cards: [
+            ['SLA cobranza', '3 niveles'],
+            ['Alertas email', 'Activas'],
+            ['Meta mensual', '82.4%']
+          ]
+        },
+        rutas: {
+          title: 'Rutas de Terreno',
+          text: 'Agenda territorial por comuna para visitas a MINSAL, corporaciones municipales, hospitales y cadenas farmacéuticas.',
+          cards: [
+            ['Visitas mañana', '7 programadas'],
+            ['Comunas activas', '5'],
+            ['Cobertura', 'Santiago, Conchalí, Maipú']
+          ]
+        },
+        gestiones: {
+          title: 'Log de Gestiones',
+          text: 'Historial trazable de llamados, visitas, compromisos y resultados por factura. Esto reemplaza el Excel de seguimiento manual.',
+          cards: [
+            ['Gestiones hoy', '34'],
+            ['Último comentario', 'Promesa de pago viernes'],
+            ['Tiempo promedio respuesta', '2.4 días']
+          ]
+        },
+        alertas: {
+          title: 'Alertas Automáticas',
+          text: 'Reglas para disparar correos, recordatorios y escalamiento interno según mora, monto o compromiso incumplido.',
+          cards: [
+            ['Alertas activas', '12 reglas'],
+            ['Canales', 'Email + tarea'],
+            ['Próximo envío', '08:00 AM']
+          ]
+        }
       };
 
-      new Chart(document.getElementById('agingChart'), {
+      let currentFilter = 'all';
+
+      const CLP = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+
+      const invoiceTable = document.getElementById('invoiceTable');
+      const detailTitle = document.getElementById('detailTitle');
+      const detailCount = document.getElementById('detailCount');
+      const detailAmount = document.getElementById('detailAmount');
+      const detailContent = document.getElementById('detailContent');
+      const modal = document.getElementById('modal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+
+      function normalizeFilter(filter) {
+        if (filter === '31-60' || filter === '61-90' || filter === '90+' || filter === '1-30') return filter;
+        if (filter === 'publica' || filter === 'privada') return filter;
+        return 'all';
+      }
+
+      function getFilteredInvoices(filter = currentFilter) {
+        if (filter === 'all') return invoices;
+        if (filter === 'publica' || filter === 'privada') return invoices.filter(i => i.institution === filter);
+        return invoices.filter(i => i.aging === filter);
+      }
+
+      function renderTable(filter = currentFilter) {
+        currentFilter = normalizeFilter(filter);
+        const rows = getFilteredInvoices();
+        invoiceTable.innerHTML = rows.map(row => `
+          <tr class="hover:bg-slate-50 cursor-pointer" onclick="showClientDetail('${row.client.replace(/'/g, "\\'")}')">
+            <td class="py-4 font-semibold text-slate-900">${row.client}</td>
+            <td class="py-4">${row.rut}</td>
+            <td class="py-4">${row.invoice}</td>
+            <td class="py-4">${CLP.format(row.amount)}</td>
+            <td class="py-4">${row.aging}</td>
+            <td class="py-4"><span class="px-3 py-1 rounded-full ${row.aging === '90+' ? 'bg-red-50 text-danger border border-red-100' : row.aging === '61-90' ? 'bg-amber-50 text-warning border border-amber-100' : 'bg-slate-100 text-slate-700'}">${row.status}</span></td>
+          </tr>
+        `).join('');
+
+        document.querySelectorAll('.filter-chip').forEach(btn => {
+          const active = btn.dataset.filter === currentFilter;
+          btn.className = `filter-chip px-3 py-2 rounded-xl ${active ? 'bg-brand-600 text-white' : 'bg-slate-100 text-slate-700'}`;
+        });
+      }
+
+      function updateDetailPanel(title, rows) {
+        const amount = rows.reduce((acc, item) => acc + item.amount, 0);
+        detailTitle.textContent = title;
+        detailCount.textContent = rows.length;
+        detailAmount.textContent = CLP.format(amount);
+        detailContent.innerHTML = rows.map(item => `
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="font-semibold text-white">${item.invoice}</p>
+                <p class="text-slate-300 mt-1">${item.client} · ${item.rut}</p>
+              </div>
+              <span class="text-xs px-2 py-1 rounded-full bg-white/10">${item.aging}</span>
+            </div>
+            <p class="mt-3 text-slate-200">${CLP.format(item.amount)}</p>
+            <p class="mt-2 text-slate-300">${item.note}</p>
+          </div>
+        `).join('');
+      }
+
+      window.showClientDetail = function(client) {
+        const rows = invoices.filter(i => i.client === client);
+        updateDetailPanel(`Detalle de ${client}`, rows);
+        openModal(client, rows);
+      }
+
+      function openModal(title, rows) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = rows.map(row => `
+          <div class="rounded-2xl border border-slate-100 p-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+              <div>
+                <p class="font-semibold text-slate-900">${row.invoice}</p>
+                <p class="text-sm text-slate-500">${row.rut} · ${row.comuna}</p>
+              </div>
+              <div class="text-right">
+                <p class="font-bold text-slate-900">${CLP.format(row.amount)}</p>
+                <p class="text-sm ${row.aging === '90+' ? 'text-danger' : 'text-slate-500'}">${row.aging} · ${row.status}</p>
+              </div>
+            </div>
+            <p class="text-sm text-slate-600 mt-3">${row.note}</p>
+          </div>
+        `).join('');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      document.getElementById('closeModal').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      function triggerLoader() {
+        const loader = document.getElementById('topLoader');
+        loader.style.opacity = '1';
+        loader.style.width = '65%';
+        setTimeout(() => { loader.style.width = '100%'; }, 300);
+        setTimeout(() => { loader.style.opacity = '0'; loader.style.width = '0'; }, 900);
+      }
+
+      function activateMenu(view) {
+        triggerLoader();
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.view === view;
+          btn.className = `nav-btn w-full text-left px-4 py-3 rounded-xl ${active ? 'bg-brand-600 font-medium' : 'hover:bg-white/10'}`;
+        });
+
+        const dashboardView = document.getElementById('dashboardView');
+        const secondaryView = document.getElementById('secondaryView');
+        const viewTitle = document.getElementById('viewTitle');
+        const viewSubtitle = document.getElementById('viewSubtitle');
+
+        if (view === 'dashboard') {
+          dashboardView.classList.remove('hidden');
+          secondaryView.classList.add('hidden');
+          viewTitle.textContent = menuMeta.dashboard.title;
+          viewSubtitle.textContent = menuMeta.dashboard.subtitle;
+          return;
+        }
+
+        const meta = menuMeta[view];
+        dashboardView.classList.add('hidden');
+        secondaryView.classList.remove('hidden');
+        viewTitle.textContent = meta.title;
+        viewSubtitle.textContent = meta.text;
+        document.getElementById('secondaryTitle').textContent = meta.title;
+        document.getElementById('secondaryText').textContent = meta.text;
+        document.getElementById('secondaryCards').innerHTML = meta.cards.map(([label, value]) => `
+          <div class="rounded-2xl border border-slate-100 bg-slate-50 p-5">
+            <p class="text-sm text-slate-500">${label}</p>
+            <p class="mt-2 text-2xl font-bold text-slate-900">${value}</p>
+          </div>
+        `).join('');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => activateMenu(btn.dataset.view)));
+      document.querySelectorAll('.summary-card').forEach(card => card.addEventListener('click', () => renderTable(card.dataset.filter)));
+      document.querySelectorAll('.filter-chip').forEach(chip => chip.addEventListener('click', () => renderTable(chip.dataset.filter)));
+
+      const commonGrid = { color: 'rgba(148, 163, 184, 0.18)' };
+
+      const agingChart = new Chart(document.getElementById('agingChart'), {
         type: 'bar',
         data: {
-          labels: ['Al día', '1-30 días', '31-60 días', '61-90 días', '+90 días'],
+          labels: ['1-30 días', '31-60 días', '61-90 días', '+90 días'],
           datasets: [{
             label: 'Monto MM CLP',
-            data: [540, 206, 178, 106, 126],
-            backgroundColor: ['#1d4ed8', '#3b82f6', '#f59e0b', '#f97316', '#dc2626'],
-            borderRadius: 10,
-            maxBarThickness: 48
+            data: [84, 142, 178, 280],
+            backgroundColor: ['#60a5fa', '#2563eb', '#f59e0b', '#dc2626'],
+            borderRadius: 12,
+            maxBarThickness: 54
           }]
         },
         options: {
-          plugins: { legend: { display: false } },
+          plugins: { legend: { display: false }, tooltip: { enabled: true } },
+          onClick: (_, elements) => {
+            if (!elements.length) return;
+            const idx = elements[0].index;
+            const map = ['1-30', '31-60', '61-90', '90+'];
+            const filter = map[idx];
+            renderTable(filter);
+            const rows = getFilteredInvoices(filter);
+            updateDetailPanel(`Facturas tramo ${filter}`, rows);
+          },
           scales: {
             x: { grid: { display: false } },
             y: { beginAtZero: true, grid: commonGrid }
@@ -234,33 +528,35 @@
       new Chart(document.getElementById('portfolioChart'), {
         type: 'doughnut',
         data: {
-          labels: ['Instituciones públicas', 'Instituciones privadas'],
-          datasets: [{
-            data: [783, 501],
-            backgroundColor: ['#2563eb', '#94a3b8'],
-            borderWidth: 0
-          }]
+          labels: ['Públicas', 'Privadas'],
+          datasets: [{ data: [61, 39], backgroundColor: ['#2563eb', '#94a3b8'], borderWidth: 0 }]
         },
-        options: {
-          cutout: '70%',
-          plugins: { legend: { position: 'bottom' } }
-        }
+        options: { plugins: { legend: { position: 'bottom' } }, cutout: '72%' }
       });
 
       new Chart(document.getElementById('criticalChart'), {
-        type: 'polarArea',
+        type: 'bar',
         data: {
-          labels: ['MINSAL', 'Mun. Conchalí', 'Salcobrand', 'HCM', 'FASA'],
+          labels: ['MINSAL', 'Conchalí', 'Cenabast', 'Salcobrand', 'H. Metropolitano'],
           datasets: [{
-            data: [184, 96, 88, 72, 54],
-            backgroundColor: ['rgba(220,38,38,0.88)', 'rgba(249,115,22,0.82)', 'rgba(245,158,11,0.78)', 'rgba(59,130,246,0.78)', 'rgba(148,163,184,0.82)'],
-            borderWidth: 0
+            label: 'MM CLP',
+            data: [184, 96, 73, 88, 72],
+            backgroundColor: ['#dc2626', '#f97316', '#2563eb', '#64748b', '#0ea5e9'],
+            borderRadius: 10
           }]
         },
         options: {
-          plugins: { legend: { position: 'bottom' } },
+          indexAxis: 'y',
+          plugins: { legend: { display: false }, tooltip: { enabled: true } },
+          onClick: (_, elements) => {
+            if (!elements.length) return;
+            const idx = elements[0].index;
+            const clients = ['MINSAL', 'Corp. Municipal de Conchalí', 'Cenabast', 'Salcobrand', 'Hospital Clínico Metropolitano'];
+            showClientDetail(clients[idx]);
+          },
           scales: {
-            r: { grid: commonGrid }
+            x: { grid: commonGrid },
+            y: { grid: { display: false } }
           }
         }
       });
@@ -270,43 +566,23 @@
         data: {
           labels: ['Camila Soto', 'Jorge Arriagada', 'Valentina Pérez', 'Matías Muñoz', 'Daniela Rojas'],
           datasets: [
-            {
-              label: 'Gestiones realizadas',
-              data: [54, 61, 48, 39, 57],
-              backgroundColor: '#cbd5e1',
-              borderRadius: 8,
-              yAxisID: 'y'
-            },
-            {
-              label: 'Monto recuperado (MM CLP)',
-              data: [62, 88, 51, 34, 79],
-              backgroundColor: '#2563eb',
-              borderRadius: 8,
-              yAxisID: 'y1'
-            }
+            { label: 'Gestiones', data: [54, 61, 48, 39, 57], backgroundColor: '#cbd5e1', borderRadius: 8, yAxisID: 'y' },
+            { label: 'Recuperado MM CLP', data: [62, 88, 51, 34, 79], backgroundColor: '#2563eb', borderRadius: 8, yAxisID: 'y1' }
           ]
         },
         options: {
-          responsive: true,
-          interaction: { mode: 'index', intersect: false },
-          plugins: { legend: { position: 'bottom' } },
+          plugins: { tooltip: { enabled: true } },
           scales: {
             x: { grid: { display: false } },
-            y: {
-              beginAtZero: true,
-              position: 'left',
-              grid: commonGrid,
-              title: { display: true, text: 'Gestiones' }
-            },
-            y1: {
-              beginAtZero: true,
-              position: 'right',
-              grid: { display: false },
-              title: { display: true, text: 'MM CLP' }
-            }
+            y: { beginAtZero: true, grid: commonGrid, title: { display: true, text: 'Gestiones' } },
+            y1: { beginAtZero: true, position: 'right', grid: { display: false }, title: { display: true, text: 'MM CLP' } }
           }
         }
       });
+
+      renderTable('all');
+      updateDetailPanel('Cartera priorizada para seguimiento', invoices.filter(i => i.aging === '90+' || i.aging === '61-90'));
+      activateMenu('dashboard');
     </script>
   </body>
 </html>
